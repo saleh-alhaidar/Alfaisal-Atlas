@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alfaisal Atlas</title>
+<link rel="stylesheet" href="style.css?v=9">
+</head>
+<body>
+
+<main id="login" class="login card" hidden>
+  <h1>Alfaisal Atlas</h1>
+  <p id="login-mode" class="muted"></p>
+
+  <div id="login-demo" hidden>
+    <button class="button primary" data-action="demo" data-value="student">Continue as student</button>
+    <p class="muted">Admins sign in below.</p>
+  </div>
+
+  <form id="login-form" class="form">
+    <label>Email<input id="login-email" type="email" autocomplete="username"></label>
+    <label>Password<input id="login-password" type="password" autocomplete="current-password"></label>
+    <div class="admin-actions">
+      <button class="button primary" type="submit">Sign in</button>
+      <button id="signup-button" class="button" type="button" data-action="signup">Create account</button>
+    </div>
+  </form>
+
+  <p id="login-message" class="hint" role="status"></p>
+</main>
+
+<div id="app" class="app" hidden>
+
+  <header class="header">
+    <div>
+      <h1>Alfaisal Atlas</h1>
+      <p id="user-email" class="muted"></p>
+    </div>
+    <div class="header-right">
+      <span id="badge" class="badge"></span>
+      <button class="button small" data-action="logout">Sign out</button>
+    </div>
+  </header>
+
+  <section class="find">
+    <div class="search">
+      <input id="search-input" type="search" placeholder="Search a room or name" autocomplete="off" aria-label="Search rooms">
+      <ul id="results" class="results" hidden></ul>
+    </div>
+    <div class="pickers">
+      <div>
+        <span class="label">Building</span>
+        <div id="wings" class="segment"></div>
+      </div>
+      <div>
+        <span class="label">Floor</span>
+        <div id="floors" class="segment"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="map-card" class="map-card">
+    <div class="map-tools">
+      <span id="view-name" class="label"></span>
+      <div class="zoom">
+        <button id="zoom-out" aria-label="Zoom out">&minus;</button>
+        <button id="zoom-in" aria-label="Zoom in">+</button>
+        <button id="zoom-reset" aria-label="Reset view">Reset</button>
+      </div>
+    </div>
+    <p id="map-note" class="map-note" hidden></p>
+    <svg id="map" viewBox="0 0 480 800" aria-label="Floor plan">
+      <g id="plan"></g>
+      <g id="overlay"></g>
+    </svg>
+    <div id="bar" class="bar"></div>
+  </section>
+
+  <section id="route" class="route card"></section>
+
+  <section id="admin" class="admin card" hidden></section>
+
+  <p class="note muted">Distances use each building's scale. Walking time assumes about 1.3 m/s.</p>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js?v=9"></script>
+<script src="business.js?v=9"></script>
+<script src="data.js?v=9"></script>
+<script src="api.js?v=9"></script>
+<script src="route.js?v=9"></script>
+<script src="map.js?v=9"></script>
+<script src="admin.js?v=9"></script>
+<script src="app.js?v=9"></script>
+</body>
+</html>
