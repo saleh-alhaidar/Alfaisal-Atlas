@@ -258,9 +258,13 @@ function drawOverlay() {
 
   html += pinHtml(roomIndex[state.start], 'A', 'a', u);
   html += pinHtml(roomIndex[state.dest], 'B', 'b', u);
+  html += locationHtml(u);
 
   if (session && session.role === 'admin' && admin.tab === 'paths') {
     html += adminOverlay(u);
+  }
+  if (session && session.role === 'admin' && admin.tab === 'geo') {
+    html += geoOverlay(u);
   }
 
   overlayLayer.innerHTML = html;

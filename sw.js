@@ -1,5 +1,5 @@
-var CACHE = 'atlas-shell-v9';
-var FILES = ['./', 'index.html', 'style.css?v=9', 'config.js?v=9', 'business.js?v=9', 'data.js?v=9', 'api.js?v=9', 'route.js?v=9', 'map.js?v=9', 'admin.js?v=9', 'app.js?v=9'];
+var CACHE = 'atlas-shell-v10';
+var FILES = ['./', 'index.html', 'style.css?v=10', 'config.js?v=10', 'business.js?v=10', 'data.js?v=10', 'api.js?v=10', 'route.js?v=10', 'locate.js?v=10', 'map.js?v=10', 'admin.js?v=10', 'app.js?v=10'];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(caches.open(CACHE).then(function (cache) {
