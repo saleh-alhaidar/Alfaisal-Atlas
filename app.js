@@ -352,6 +352,9 @@ async function reloadCampus() {
   if (result !== 'stale') {
     refresh();
   }
+  if (session && !locate.on && !locate.denied) {
+    startLocate();
+  }
 }
 
 function applyDemoDefaults() {
@@ -407,6 +410,7 @@ async function startApp() {
 
   flushTrips();
   prefetchMaps(campus);
+  startLocate();
 }
 
 async function doLogin(create) {
@@ -433,6 +437,7 @@ async function doLogin(create) {
 }
 
 async function doLogout() {
+  stopLocate();
   unsubscribe(channel);
   channel = null;
   await signOut();
@@ -474,6 +479,8 @@ document.addEventListener('click', function (event) {
 
   if (action.indexOf('admin-') === 0) {
     adminAction(action, value);
+  } else if (action.indexOf('locate') === 0) {
+    locateAction(action, value);
   } else if (action === 'building') {
     state.building = value;
     state.floor = floorsOf(value)[0];

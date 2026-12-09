@@ -903,3 +903,85 @@ input:focus-visible {
 #overlay .edge-hit {
   pointer-events: auto;
 }
+
+.map-tools {
+  flex-wrap: wrap;
+}
+
+.locate-status {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--accent-soft);
+}
+
+.locate-text {
+  margin: 0 0 8px;
+  color: var(--text);
+}
+
+.locate-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.you-dot {
+  fill: #1a73e8;
+  stroke: #ffffff;
+  stroke-width: 3;
+}
+
+.you-ring {
+  fill: #1a73e8;
+  fill-opacity: 0.16;
+  stroke: #1a73e8;
+  stroke-opacity: 0.5;
+  stroke-width: 1.5;
+}
+
+.anchor circle {
+  fill: var(--accent);
+  stroke: #ffffff;
+  stroke-width: 2.5;
+}
+
+.anchor text {
+  fill: #ffffff;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.geo-list {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.geo-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.you-ring {
+  animation: pulse 2.4s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes pulse {
+  0% { fill-opacity: 0.28; }
+  70% { fill-opacity: 0.1; }
+  100% { fill-opacity: 0.28; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .you-ring { animation: none; }
+}

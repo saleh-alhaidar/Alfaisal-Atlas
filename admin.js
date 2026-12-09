@@ -8,6 +8,8 @@ var admin = {
   status: '',
   trips: [],
   versions: [],
+  anchors: [],
+  geoText: '',
   channel: null
 };
 
@@ -15,6 +17,7 @@ var ADMIN_TABS = [
   ['rooms', 'Rooms'],
   ['paths', 'Paths'],
   ['maps', 'Plans'],
+  ['geo', 'Location'],
   ['trips', 'Live trips'],
   ['data', 'Data']
 ];
@@ -225,6 +228,8 @@ function drawAdminPanel() {
     html += pathsPanel();
   } else if (admin.tab === 'maps') {
     html += mapsPanel();
+  } else if (admin.tab === 'geo') {
+    html += geoPanel();
   } else if (admin.tab === 'trips') {
     html += tripsPanel();
   } else {
@@ -416,6 +421,11 @@ function adminClick(event) {
     return admin.tool !== 'select';
   }
 
+  if (admin.tab === 'geo' && admin.tool === 'anchor') {
+    geoClick(event);
+    return true;
+  }
+
   if (admin.tab === 'rooms' && admin.draft && admin.tool === 'door') {
     var spot = svgPoint(event);
     admin.draft.door = [spot.x, spot.y];
@@ -448,11 +458,18 @@ function adminAction(action, value) {
     admin.status = '';
     drawAdminPanel();
     drawOverlay();
+    if (value === 'geo') {
+      loadAnchors();
+      drawAdminPanel();
+      drawOverlay();
+    }
     if (value === 'trips') {
       loadTrips();
     } else if (value === 'maps') {
       loadVersions();
     }
+  } else if (action.indexOf('admin-geo') === 0) {
+    geoAction(action, value);
   } else if (action === 'admin-room') {
     selectRoom(value);
   } else if (action === 'admin-new') {

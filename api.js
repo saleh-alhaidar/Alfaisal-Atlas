@@ -238,6 +238,23 @@ async function prefetchMaps(campus) {
   }
 }
 
+async function saveGeo(buildingId, geo) {
+  if (DEMO) {
+    var store = getDemoStore();
+    store.buildings.forEach(function (building) {
+      if (building.id === buildingId) {
+        building.geo = geo;
+      }
+    });
+    saveDemoStore();
+    return;
+  }
+  var rows = check(await sb.from('buildings').update({ geo: geo }).eq('id', buildingId).select());
+  if (!rows.length) {
+    throw new Error('Not saved. Check that your account is an admin and that 05_location.sql has been run.');
+  }
+}
+
 async function saveRoom(room) {
   if (DEMO) {
     var store = getDemoStore();
