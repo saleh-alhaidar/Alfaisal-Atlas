@@ -23,7 +23,7 @@ function demoCampus() {
   var business = businessWing();
 
   return {
-    version: 'business-8',
+    version: 'business-9',
     buildings: [business.building],
     rooms: business.rooms,
     nodes: business.nodes,

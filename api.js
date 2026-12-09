@@ -373,7 +373,7 @@ async function uploadMap(building, floor, text) {
   var version = rows.length ? rows[0].version + 1 : 1;
   var path = building + '/' + floor + '/v' + version + '.svg';
 
-  check(await sb.storage.from('maps').upload(path, new Blob([text], { type: 'image/svg+xml' }), { contentType: 'image/svg+xml' }));
+  check(await sb.storage.from('maps').upload(path, new Blob([text], { type: 'image/svg+xml' }), { contentType: 'image/svg+xml', upsert: true }));
   check(await sb.from('map_versions').update({ is_active: false }).eq('building_id', building).eq('floor', floor));
   check(await sb.from('map_versions').insert({ building_id: building, floor: floor, version: version, storage_path: path, is_active: true }));
 }
@@ -441,17 +441,29 @@ function pendingTrips() {
 }
 
 async function sendTrip(trip) {
-  check(await sb.from('traversal_data').insert(trip));
+  try {
+    check(await sb.from('traversal_data').insert(trip));
+  } catch (error) {
+    check(await sb.from('traversal_data').insert({
+      from_code: trip.from_code,
+      to_code: trip.to_code,
+      seconds: trip.seconds,
+      step_free: trip.step_free
+    }));
+  }
 }
 
-async function logTrip(from, to, seconds, stepFree) {
+async function logTrip(from, to, seconds, stepFree, extra) {
   var trip = { from_code: from, to_code: to, seconds: seconds, step_free: stepFree };
+  Object.keys(extra || {}).forEach(function (key) {
+    trip[key] = extra[key];
+  });
 
   if (DEMO) {
     var list = readJson('atlas-demo-trips') || [];
     trip.created_at = new Date().toISOString();
     list.unshift(trip);
-    writeJson('atlas-demo-trips', list.slice(0, 50));
+    writeJson('atlas-demo-trips', list.slice(0, 500));
     window.dispatchEvent(new CustomEvent('atlas-trip', { detail: trip }));
     return true;
   }
@@ -487,7 +499,7 @@ async function listTrips() {
   if (DEMO) {
     return readJson('atlas-demo-trips') || [];
   }
-  return check(await sb.from('traversal_data').select('*').order('created_at', { ascending: false }).limit(30));
+  return check(await sb.from('traversal_data').select('*').order('created_at', { ascending: false }).limit(1000));
 }
 
 function subscribeChanges(onTrip, onMaps) {
